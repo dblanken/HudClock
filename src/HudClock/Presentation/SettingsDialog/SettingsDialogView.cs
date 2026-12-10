@@ -195,7 +195,13 @@ internal sealed class SettingsDialogView : GuiDialog
             yy = AddSlider(c, yy, LangKeys.Settings.PanelWidth, "panel-width",
                 _settings.Display.PanelWidth,
                 DisplayOptions.MinPanelWidth, DisplayOptions.MaxPanelWidth, 10,
-                v => _settings.Display.PanelWidth = v);
+                v =>
+                {
+                    _settings.Display.PanelWidth = v;
+                    // Live preview: also rebuild now, not only on close.
+                    _log.Debug("Panel width slider -> {0}", v);
+                    SettingsChanged?.Invoke(this, EventArgs.Empty);
+                });
             yy = AddSwitch(c, yy, LangKeys.Settings.ShowRoom, "room",
                 _settings.Room.ShowRoomIndicator,
                 v => _settings.Room.ShowRoomIndicator = v);

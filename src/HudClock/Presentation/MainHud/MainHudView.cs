@@ -99,6 +99,7 @@ internal sealed class MainHudView : HudElement
         }
 
         int lineWidth = _viewModel.CurrentPanelWidth;
+        _log.Debug("MainHud rebuild: panel width {0}", lineWidth);
         var layout = new BoundsBuilder(OffsetX, LineHeight, LinePadding);
 
         // Reserve bounds for every visible line, in order.
