@@ -692,6 +692,9 @@ internal sealed class MainHudViewModel
     /// </summary>
     public HudTextColor CurrentTextColor => _settings.Appearance.HudTextColor;
 
+    /// <summary>Width of the text area in logical pixels; read on every Rebuild.</summary>
+    public int CurrentPanelWidth => _settings.Display.PanelWidth;
+
     /// <summary>Season icon key (for the large background image in the HUD).</summary>
     public string? SeasonIconPath => _season switch
     {

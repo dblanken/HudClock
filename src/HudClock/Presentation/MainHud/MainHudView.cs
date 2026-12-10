@@ -33,7 +33,6 @@ internal sealed class MainHudView : HudElement
 {
     // Layout constants — tuned to match 3.x dimensions.
     private const int OffsetX = 10;
-    private const int LineWidth = 300;
     private const int LineHeight = 17;
     internal const int Padding = 10;
     private const int LinePadding = 5;
@@ -99,19 +98,20 @@ internal sealed class MainHudView : HudElement
             return;
         }
 
+        int lineWidth = _viewModel.CurrentPanelWidth;
         var layout = new BoundsBuilder(OffsetX, LineHeight, LinePadding);
 
         // Reserve bounds for every visible line, in order.
         var lineBoundsByKey = new Dictionary<MainHudLineKey, ElementBounds>();
         foreach (MainHudLineKey key in _viewModel.VisibleLineKeys())
         {
-            lineBoundsByKey[key] = layout.AddLine(LineWidth);
+            lineBoundsByKey[key] = layout.AddLine(lineWidth);
             _currentLineKeys.Add(key);
         }
 
         // The right-aligned season-icon slot spans the whole stack. Width
         // varies by theme — see IconSize(theme) for the rationale.
-        ElementBounds iconSlot = layout.AddRightSlot(LineWidth, IconSize(_viewModel.CurrentIconTheme));
+        ElementBounds iconSlot = layout.AddRightSlot(lineWidth, IconSize(_viewModel.CurrentIconTheme));
 
         // Snapshot logical content height for sibling HUDs' stacking math.
         _lastContentHeight = layout.TotalHeight;
@@ -165,7 +165,7 @@ internal sealed class MainHudView : HudElement
         if (_viewModel.IsRoomIndicatorVisible)
         {
             ElementBounds roomBounds = ElementBounds.Fixed(
-                OffsetX + LineWidth - RoomIconSize,
+                OffsetX + lineWidth - RoomIconSize,
                 layout.TotalHeight - RoomIconSize,
                 RoomIconSize, RoomIconSize);
             composer.AddStaticCustomDraw(roomBounds, DrawRoomIcon);

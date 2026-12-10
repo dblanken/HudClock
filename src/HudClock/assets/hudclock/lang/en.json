@@ -100,6 +100,7 @@
   "hudclock:settings-icon-theme-modern": "Modern",
   "hudclock:settings-icon-theme-classic": "Classic",
   "hudclock:settings-icon-theme-custom": "Custom",
+  "hudclock:settings-panel-width": "HUD width",
   "hudclock:settings-hud-text-color": "Text color",
   "hudclock:settings-hud-text-color-white": "White",
   "hudclock:settings-hud-text-color-dim": "Dim",
