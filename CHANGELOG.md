@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [4.5.4] - 2026/12/09
+
+Local fork build.
+
+### Added
+
+- HUD width setting (250–600 px, default 300) in the Display section of the settings dialog. The season icon and room indicator stay pinned to the right edge. The HUD updates live while the slider moves.
+- `build.sh` to build, test and install into the Mods folder.
+
+### Changed
+
+- Dim and White HUD text now has a dark outline so it stays readable over the season art.
+
 ## [4.5.3] - 2026/11/27
 
 Release: [4.5.3-tag]
