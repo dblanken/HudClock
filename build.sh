@@ -6,6 +6,8 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODS_DIR="${VINTAGE_STORY_DATA:-$HOME/.config/VintagestoryData}/Mods"
 HUDSHELF_CACHE="$HOME/.cache/hudclock/HudShelf"
+# Pinned so the script never builds unreviewed upstream code. Bump deliberately.
+HUDSHELF_COMMIT="8441196d804ab71f100236108275bd8d33149d72"
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -33,7 +35,13 @@ fi
 if [ -z "$HUDSHELF_DLL" ] && ! ls "$SCRIPT_DIR"/../HudShelf/bin/*/HudShelf.dll >/dev/null 2>&1; then
     if [ ! -d "$HUDSHELF_CACHE" ]; then
         echo -e "${YELLOW}HudShelf not found; cloning it to $HUDSHELF_CACHE${NC}"
-        git clone --depth 1 https://github.com/Elocrypt/HudShelf.git "$HUDSHELF_CACHE"
+        git clone https://github.com/Elocrypt/HudShelf.git "$HUDSHELF_CACHE"
+        git -C "$HUDSHELF_CACHE" checkout --quiet "$HUDSHELF_COMMIT"
+    fi
+    # Only build the reviewed commit, including when the cache is reused.
+    if [ "$(git -C "$HUDSHELF_CACHE" rev-parse HEAD)" != "$HUDSHELF_COMMIT" ]; then
+        echo -e "${RED}Error: $HUDSHELF_CACHE is not at pinned commit $HUDSHELF_COMMIT. Delete it and rerun.${NC}"
+        exit 1
     fi
     dotnet build "$HUDSHELF_CACHE/HudShelf.csproj" -c Release -v q
     export HUDSHELF_DLL="$HUDSHELF_CACHE/bin/Release/HudShelf.dll"
