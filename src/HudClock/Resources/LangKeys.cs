@@ -212,7 +212,6 @@ internal static class LangKeys
 
         // Dropdown labels.
         public const string HudPosition = "hudclock:settings-hud-position";
-        public const string PanelWidth  = "hudclock:settings-panel-width";
         public const string IconTheme   = "hudclock:settings-icon-theme";
         public const string HudTextColor = "hudclock:settings-hud-text-color";
         public const string TimeFormat  = "hudclock:settings-time-format";

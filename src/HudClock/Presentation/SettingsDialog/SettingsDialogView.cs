@@ -72,8 +72,6 @@ internal sealed class SettingsDialogView : GuiDialog
     // On state after composition (OnGuiOpened), mirroring the pre-scroll flow.
     private readonly Dictionary<string, GuiElementSwitch> _switches = new();
     private readonly Dictionary<string, bool> _switchInitial = new();
-    private readonly Dictionary<string, GuiElementSlider> _sliders = new();
-    private readonly Dictionary<string, (int Value, int Min, int Max, int Step)> _sliderInitial = new();
 
     // Movable scroll container bounds + its resting Y, used by OnScroll.
     private ElementBounds? _scrollContentBounds;
@@ -126,8 +124,6 @@ internal sealed class SettingsDialogView : GuiDialog
     {
         _switches.Clear();
         _switchInitial.Clear();
-        _sliders.Clear();
-        _sliderInitial.Clear();
 
         ElementBounds dialogBounds = ElementStdBounds
             .AutosizedMainDialog
@@ -192,16 +188,6 @@ internal sealed class SettingsDialogView : GuiDialog
                 (int)_settings.Display.Anchor,
                 "anchor",
                 (code, sel) => _settings.Display.Anchor = ParseEnum<HudAnchor>(code));
-            yy = AddSlider(c, yy, LangKeys.Settings.PanelWidth, "panel-width",
-                _settings.Display.PanelWidth,
-                DisplayOptions.MinPanelWidth, DisplayOptions.MaxPanelWidth, 10,
-                v =>
-                {
-                    _settings.Display.PanelWidth = v;
-                    // Live preview: also rebuild now, not only on close.
-                    _log.Debug("Panel width slider -> {0}", v);
-                    SettingsChanged?.Invoke(this, EventArgs.Empty);
-                });
             yy = AddSwitch(c, yy, LangKeys.Settings.ShowRoom, "room",
                 _settings.Room.ShowRoomIndicator,
                 v => _settings.Room.ShowRoomIndicator = v);
@@ -482,24 +468,6 @@ internal sealed class SettingsDialogView : GuiDialog
         return y + RowHeight + RowGap;
     }
 
-    private int AddSlider(GuiElementContainer container, int y, string labelKey, string nameSuffix,
-        int initial, int min, int max, int step, Action<int> onChange)
-    {
-        ElementBounds labelBounds = ElementBounds.Fixed(LabelX, y, LabelWidth, RowHeight);
-        ElementBounds controlBounds = ElementBounds.Fixed(ControlX, y + 2, ControlWidth, RowHeight - 4);
-
-        container.Add(new GuiElementStaticText(capi, Lang.Get(labelKey),
-            EnumTextOrientation.Left, labelBounds, CairoFont.WhiteSmallText()));
-
-        var slider = new GuiElementSlider(capi, v => { onChange(v); return true; }, controlBounds);
-        slider.SetValues(initial, min, max, step, "px");
-        container.Add(slider);
-        _sliders[nameSuffix] = slider;
-        _sliderInitial[nameSuffix] = (initial, min, max, step);
-
-        return y + RowHeight + RowGap;
-    }
-
     private int AddDropDown(GuiElementContainer container, int y, string labelKey,
         string[] codes, string[] labels, int initialIndex, string nameSuffix,
         SelectionChangedDelegate onChange)
@@ -531,16 +499,6 @@ internal sealed class SettingsDialogView : GuiDialog
             if (_switchInitial.TryGetValue(kvp.Key, out bool on))
             {
                 kvp.Value.On = on;
-            }
-        }
-
-        // Same container-child limitation as the switches: reapply values now
-        // that composition has finished.
-        foreach (var kvp in _sliders)
-        {
-            if (_sliderInitial.TryGetValue(kvp.Key, out var v))
-            {
-                kvp.Value.SetValues(v.Value, v.Min, v.Max, v.Step, "px");
             }
         }
     }
