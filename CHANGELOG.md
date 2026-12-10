@@ -16,7 +16,6 @@ Local fork build.
 
 ### Changed
 
-- Dim and White HUD text now has a dark outline so it stays readable over the season art.
 - Main HUD text area is 400 px wide (was 300) so lines no longer run under the season art.
 
 ## [4.5.3] - 2026/11/27

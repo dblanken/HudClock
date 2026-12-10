@@ -20,15 +20,10 @@ namespace HudClock.Presentation.Shared;
 /// </remarks>
 internal static class HudFonts
 {
-    // Dark outline so light text stays readable over the bright Modern season art
-    // that sits behind the right side of the lines.
-    private static readonly double[] OutlineColor = { 0.0, 0.0, 0.0, 0.85 };
-    private const double OutlineWidth = 1.5;
-
     public static CairoFont Line(HudTextColor color) => color switch
     {
-        HudTextColor.Dim   => CairoFont.WhiteDetailText().WithColor(new[] { 0.55, 0.55, 0.55, 1.0 }).WithStroke(OutlineColor, OutlineWidth),
+        HudTextColor.Dim   => CairoFont.WhiteDetailText().WithColor(new[] { 0.55, 0.55, 0.55, 1.0 }),
         HudTextColor.Black => CairoFont.WhiteDetailText().WithColor(new[] { 0.08, 0.08, 0.08, 1.0 }),
-        _                  => CairoFont.WhiteDetailText().WithStroke(OutlineColor, OutlineWidth),
+        _                  => CairoFont.WhiteDetailText(),
     };
 }
